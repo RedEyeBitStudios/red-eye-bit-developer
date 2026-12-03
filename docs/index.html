@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&display=swap');
+
+		@font-face {
+			font-family: Tsing;
+			src: url("https://storage.googleapis.com/red_eye_bit_studios-public/www/Tsing.ttf");
+		}
+		body
+		{
+			margin: 0;
+			width: 100%;
+			overflow-x: hidden;
+			overflow-y: hidden;
+			scrollbar-width: thin;
+			height: max-content;
+			color: #000000;
+
+			font-family: 'Inter Tight', sans-serif;
+			font-size: 12pt;
+			font-weight: 300;
+
+			-webkit-font-smoothing: antialiased;
+			text-rendering: optimizeLegibility;
+		}
+		#bar
+		{
+			width: 100%;
+			height: fit-content;
+
+			box-shadow: 0 0 10px #6b6b6b;
+			margin-bottom: 20px;
+			color: #a7a7a7;
+		}
+		#navigation_menu
+		{
+			width: fit-content;
+			height: 50px;
+			text-align: center;
+			font-weight: 300;
+			font-size: 21px;
+			margin: 15px auto auto;
+		}
+		.navigation_menu-entry
+		{
+			float: left;
+			padding: 5px 10px 5px 10px;
+			cursor: pointer;
+			border-style: solid;
+			border-color: #c4000000;
+			border-width: 0 0 3px 0;
+			margin-left: 5px;
+			margin-right: 5px;
+		}
+		.navigation_menu-entry:hover
+		{
+			color: #c40000;
+			border-color: #c40000ff;
+		}
+		#content
+		{
+			height: calc(100vh - 210px);
+			text-align: left;
+			margin-left: auto;
+			margin-right: auto;
+			width: 100%;
+			max-width: 1000px;
+			margin-top: 30px;
+			overflow-y: scroll;
+		}
+
+		h1
+		{
+			font-size: 19pt;
+			font-weight: 600;
+		}
+		h2
+		{
+			font-size: 15pt;
+			font-weight: 600;
+		}
+		h3
+		{
+			font-size: 12pt;
+			font-weight: 600;
+		}
+		code
+		{
+			font-family: 'IBM Plex Mono', monospace;
+			font-size: 10pt;
+			font-weight: 400;
+			background-color: #f1f3f4;
+		}
+		ckw
+		{
+			font-size: 90%;
+			font-weight: 500;
+			font-family: 'IBM Plex Mono', monospace;
+		}
+		pre
+		{
+			background-color: #f1f3f4;
+			padding: 15px;
+			border-radius: 12px;
+		}
+		a, a:visited
+		{
+			color: inherit;
+			text-decoration: inherit;
+		}
+		.entry
+		{
+			margin-left: 20px;
+			margin-bottom: 5px;
+			font-family: 'IBM Plex Mono', monospace;
+			color: #6e6e6e;
+		}
+		.entry:hover
+		{
+			color: #c40000;
+		}
+	</style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="https://storage.googleapis.com/red_eye_bit_studios-public/www/redona-engine-icon.svg" type="image/x-icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="preconnect" href="subpages/content_dictionary.html" crossorigin>
+	<link rel="preconnect" href="https://storage.googleapis.com/red_eye_bit_studios-public/www/Tsing.ttf" crossorigin>
+	<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+	<script src="view.js"></script>
+	<title>Redona SDK documentation</title>
+</head>
+<body>
+<div id="bar">
+	<a href="index.html">
+		<div style="width: 100%; text-align: center; cursor: pointer;">
+			<div style="width: 500px; font-family: Tsing; color: #c40000; font-weight: 800; font-size: 50pt; margin: auto; padding: 18px 0 0 0;">
+				REDONA SDK
+			</div>
+			<div style="width: 500px; font-family: 'Tsing'; color: #1c1c1c; font-weight: 800; font-size: 28pt; margin: auto;">
+				DOCUMENTATION
+			</div>
+		</div>
+	</a>
+	<div id="navigation_menu">
+		<a href="index.html?sub=utilities">
+			<div class="navigation_menu-entry">Utilities</div>
+		</a>
+		<!--
+		<a href="index.html?sub=r3d_api">
+			<div class="navigation_menu-entry">Redona3D API</div>
+		</a>
+		-->
+	</div>
+</div>
+<div id="content">
+
+</div>
+<script>
+	function loadView(view_name)
+	{
+		$("#content").load(view_name + ".html");
+	}
+	function showSubpage()
+	{
+		var urlParams = new URL($(location).attr('href')).searchParams;
+
+		if (urlParams.has("sub"))
+		{
+			loadView("subpages/" + urlParams.get("sub"));
+		}
+		else if (urlParams.has("view"))
+		{
+			loadViewContent(urlParams.get("view"));
+			//loadView("subpages/specs/stable/" + );
+		}
+		else
+		{
+			loadView("subpages/home");
+		}
+	}
+
+	showSubpage();
+</script>
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+<style>
+	.typ, .pln
+	{
+		color: #0e9d99;
+		color: black;
+	}
+	.pun
+	{
+		color: #525252;
+	}
+	.kwd
+	{
+		/*font-weight: 600;*/
+		color: #1967d2;
+	}
+</style>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root type="class" name="ModeIO">
+    <purpose>
+        <![CDATA[Wrapper that holds IO mode for <code>FileDescriptor</code>.]]>
+    </purpose>
+    <type_props>
+        <c>TriviallyDefaultConstructible</c>
+        <c>CopyConstructible</c>
+        <c>MoveConstructible</c>
+        <c>CopyAssignable</c>
+        <c>MoveAssignable</c>
+        <c>Destructible</c>
+        <c>Aggregate</c>
+    </type_props>
+    <creation>
+        <func>
+            <signature><![CDATA[explicit ModeIO(const std::flat_set<E_ModeIO>& modes)]]></signature>
+            <desc><![CDATA[Writes <code>modes</code> into internal buffer.]]></desc>
+            <args>
+                <arg name="modes"><![CDATA[declares mode bits that would be used.]]></arg>
+            </args>
+        </func>
+    </creation>
+    <misc>
+        <func>
+            <signature><![CDATA[[[nodiscard]]uint8 mask() const;]]></signature>
+            <desc>Returns all modes as plain integer.</desc>
+        </func>
+        <func>
+            <signature><![CDATA[[[nodiscard]] bool checkFlag(E_ModeIO flag) const;]]></signature>
+            <desc><![CDATA[Returns that specific value is defined.]]></desc>
+            <args>
+                <arg name="flag">value that is supposed to be checked.</arg>
+            </args>
+        </func>
+    </misc>
+    <validation>
+        <v><![CDATA[whenever <code>E_ModeIO::CREATE_AT_ACCESS</code> is specified, <code>E_ModeIO::WRITE_ONLY</code> must be too.]]></v>
+        <v><![CDATA[When no value is passed, default mode is read only.]]></v>
+    </validation>
+</root>

@@ -1,0 +1,108 @@
+<h1>Redona SDK</h1>
+<span style="color: #9a9a9a;">01/12/2026</span><br /><br />
+<span>&copy; 2026-2027 Red Eye Bit Studios</span><br /><br />
+<h2>Purpose</h2>
+This page describes all content that is provided by Redona SDK. Everything is compatible with C++26 or newer. Supposed to be used only with GCC 16, even for platforms other than GNU/Linux.
+<h2>What is supported</h2>
+<h3>Operating system</h3>
+GNU/Linux with kernel 6.12 or newer, glibc 2.35 or newer;<br />
+Testing goes on Kubuntu 26.04 LTS (so this is recommended).<br /><br />
+<h3>Processor (CPU)</h3>
+Architecture x86_64: with SSE4.2, AVX, FMA3, F16C and CLMUL instruction set extensions<br />
+Architecture aarch64: simply ARMv8-A
+<h2>Compilation</h2>
+<h3>Dependencies</h3>
+<ul>
+	<li>CMake 3.30</li>
+	<li>Ninja 1.10</li>
+	<li>GCC 16</li>
+	<li>C++26</li>
+	<li>TinyXML2</li>
+</ul>
+<h3>Configure & build</h3>
+Open terminal and enter following commands:<br />
+<ol>
+	<li><code>git clone https://github.com/RedEyeBitStudios/rdn-sdk.git</code></li>
+	<li><code>cd rdn-sdk && mkdir build</code></li>
+	<li><code>cmake -S $(realpath .) -B build -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=root/cmake/toolchains/x86_64-gnulinux.cmake</code></li>
+	<li><code>cmake --build build</code></li>
+</ol>
+All built files are available in build directory.
+
+
+
+<!--
+
+<h2>Name prefixes</h2>
+<table>
+	<tr>
+		<td style="width: 110px;"><code>I_</code></td>
+		<td>
+			<span style="font-weight: 400;">Interface</span><br />
+			Interface class that provides some logic.
+		</td>
+	</tr>
+	<tr>
+		<td><code>E_</code></td>
+		<td>
+			<span style="font-weight: 400;">Enumeration</span><br />
+			This is as simple as a regular <code>enum/enum class</code> in standard C++.
+		</td>
+	</tr>
+	<tr>
+		<td><code>C_</code></td>
+		<td>
+			<span style="font-weight: 400;">Concept</span><br />
+			This is as simple as a regular <code>concept</code> in standard C++.
+		</td>
+	</tr>
+	<tr>
+		<td><code>IF_</code></td>
+		<td>
+			<span style="font-weight: 400;">Info</span><br />
+			Structure that contains data only. Designated initializer guaranteed.
+		</td>
+	</tr>
+</table><br style="line-height: 3;" />
+<h2>Namespaces</h2>
+All symbols are defined in the <code>rdn</code> namespace. Exceptions here are preprocessor macros which start with <code>RDN_</code> prefix.
+<h2>In code name casing</h2>
+<table>
+	<tr>
+		<td style="width: 150px;"><code>snake_case</code></td>
+		<td style="padding: 15px;">
+			- variables<br />
+			- function arguments (even if they are <code>const</code> qualified)<br />
+		</td>
+	</tr>
+	<tr>
+		<td style="width: 150px;"><code>PascalCase</code></td>
+		<td style="padding: 15px;">
+			- every <code>struct</code><br />
+			- every <code>class</code><br />
+			- every <code>enum</code><br />
+			- every <code>enum class</code><br />
+			- every <code>concept</code><br />
+			- every type alias
+		</td>
+	</tr>
+	<tr>
+		<td style="width: 150px;"><code>UPPER_CASE</code></td>
+		<td style="padding: 15px;">
+			- compile-time constants<br />
+			- <code>enum/enum class</code> values<br />
+			- preprocessor macros<br />
+			- <code>template</code> arguments
+		</td>
+	</tr>
+	<tr>
+		<td style="width: 150px;"><code>camelCase</code></td>
+		<td style="padding: 15px;">
+			- function<br />
+			- lambda<br />
+			- <code>class</code> function member (excepting destructor and constructors)
+		</td>
+	</tr>
+</table>
+-->
+<div style="height: 50px; width: 100%;"></div>
