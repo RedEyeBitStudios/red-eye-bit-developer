@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root title="RPH SDK - CMake modules">
+    <entry url="rph-sdk/cmake_modules/cpp-test">cpp-test</entry>
+    <entry url="rph-sdk/cmake_modules/info">info</entry>
+    <entry url="rph-sdk/cmake_modules/toolchain-x86_64-gnulinux">toolchains/x86_64-gnulinux</entry>
+</root>

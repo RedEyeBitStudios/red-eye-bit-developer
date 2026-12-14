@@ -1,0 +1,19 @@
+<h1>rph::FileDescriptor::operator=</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>rph::FileDescriptor& operator=(rph::FileDescriptor&& rv) noexcept;</code></li>
+	<li><code>rph::FileDescriptor& operator=(const rph::FileDescriptor&) = delete;</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>Move assign operator. After move <code>rv</code> is in invalid state.</li>
+	<li>Copy assign operator - deleted.</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>rv</code> is temporary object of <code>FileDescriptor</code> class.</li>
+</ul>
+<h2>Return value</h2>
+<ol>
+	<li>Returns reference to <code>this</code>.</li>
+</ol>

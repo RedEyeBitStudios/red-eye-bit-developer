@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<root>
-    <ns name="rdn::fd">
-        <class>FileDescriptor</class>
-        <class>ModeIO</class>
-        <enum>E_ModeIO</enum>
-    </ns>
-</root>

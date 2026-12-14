@@ -1,0 +1,18 @@
+<h1>Build from source</h1>
+<h2>Dependencies</h2>
+<ul>
+	<li>CMake 3.30</li>
+	<li>Ninja 1.10</li>
+	<li>GCC 16</li>
+	<li>C++26</li>
+	<li>TinyXML2</li>
+</ul>
+<h2>Configure & build</h2>
+Open terminal and enter following commands:<br />
+<ol>
+	<li><code>git clone https://github.com/RedEyeBitStudios/rph-sdk.git</code></li>
+	<li><code>cd rph-sdk && mkdir build</code></li>
+	<li><code>cmake -S $(realpath .) -B build -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=root/cmake/toolchains/x86_64-gnulinux.cmake</code></li>
+	<li><code>cmake --build build</code></li>
+</ol>
+All built files are available in build directory.

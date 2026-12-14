@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root title="RPH SDK - C++ reference">
+    <entry url="rph-sdk/cpp_reference/rph::FileDescriptor">rph::FileDescriptor</entry>
+    <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ErrorStack_Open">rph::FileDescriptor::ErrorStack_Open</entry>
+    <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ErrorStack_Read">rph::FileDescriptor::ErrorStack_Read</entry>
+    <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ErrorStack_Write">rph::FileDescriptor::ErrorStack_Write</entry>
+    <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ModeIO">rph::FileDescriptor::ModeIO</entry>
+</root>

@@ -1,0 +1,22 @@
+<h1>toolchains/x86_64-gnulinux.cmake</h1>
+Just typical CMake toolchain file (should be passed through <code>-DCMAKE_TOOLCHAIN_FILE</code> option). Required when compiling for target x86_64 GNU/Linux.
+This toolchain searches <strong>x86_64-pc-linux-gnu-g++</strong> compiler. Target CPU must support these instruction set extensions:
+<ul>
+	<li>FMA3</li>
+	<li>AVX</li>
+	<li>SSE4.x</li>
+	<li>SSSE3</li>
+	<li>SSE3</li>
+	<li>F16C/CVT16</li>
+	<li>CLMUL</li>
+</ul>
+<h2>Definitions</h2>
+<ul>
+	<li><code>SYSTEM_NAME</code></li>
+	<li><code>CMAKE_SYSTEM_NAME</code></li>
+	<li><code>CMAKE_SYSTEM_PROCESSOR</code></li>
+	<li><code>CMAKE_CXX_COMPILER</code></li>
+	<li><code>CMAKE_C_COMPILER</code></li>
+	<li><code>SYSTEM_TARGET_KERNEL_REQUIREMENT_VERSION_MAJOR</code></li>
+	<li><code>SYSTEM_TARGET_KERNEL_REQUIREMENT_VERSION_MINOR</code></li>
+</ul>

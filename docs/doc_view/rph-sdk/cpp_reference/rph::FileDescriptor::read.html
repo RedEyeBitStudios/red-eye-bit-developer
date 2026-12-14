@@ -1,0 +1,27 @@
+<h1>rph::FileDescriptor::read()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>std::expected&lt;std::vector&lt;uint8&gt;, ErrorStack_Read&gt; read(psize bytes_count) const;</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>
+		<div>
+			Simply reads <code>bytes_count</code> bytes from opened file and returns them as plain bytes buffer.
+			Method can return fewer bytes, than requested and it is NOT A BUG. It just means that the end of the file has been reached.
+		</div><br />
+		<div>
+			Call always fail whenever <code>this</code> is in invalid state.
+		</div>
+	</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>bytes_count</code> specifies how many bytes should be read from file.</li>
+</ul>
+<h2>Return value</h2>
+<ol>
+	<li>
+		On fail returns <code>ErrorStack_Read</code>. On success returns buffer with read data.
+	</li>
+</ol>

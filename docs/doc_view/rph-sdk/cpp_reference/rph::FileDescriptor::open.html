@@ -1,0 +1,19 @@
+<h1>rph::FileDescriptor::open()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>std::expected&lt;void, ErrorStack_Open&gt; open(const std::filesystem::path& path, ModeIO mode = {});</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>
+		Behavior changes depending on case:<br />
+		- When file does not exist and <code>rph::FileDescriptor::E_ModeIO::CREATE_AT_ACCESS</code> is specified, tries to create file and open.<br />
+		- Otherwise it tries to open it only.<br />
+		Whenever call fail, object is in invalid state.
+	</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>path</code> path that points to file which is supposed to be open.</li>
+	<li><code>mode</code> specifies mode in which IO will be done within the file.</li>
+</ul>

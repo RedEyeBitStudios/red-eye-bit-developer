@@ -1,0 +1,21 @@
+<h1>rph::FileDescriptor::constructor()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>FileDescriptor() = default;</code></li>
+	<li><code>FileDescriptor(FileDescriptor&& rv) noexcept;</code></li>
+	<li><code>FileDescriptor(const FileDescriptor&) = delete;</code></li>
+	<li><code>FileDescriptor(const std::filesystem::path& path, ModeIO mode = {});</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>This constructor does not initialize FileDescriptor, additional call of <code>open()</code> needed.</li>
+	<li>Move constructor. After move <code>rv</code> is in invalid state.</li>
+	<li>Copy constructor - deleted.</li>
+	<li>Just automatically initializes object by calling <code>open()</code>. Due to constructor can't return value, it just throws exception whenever is returned.</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>rv</code> temporary object of <code>FileDescriptor</code> class.</li>
+	<li><code>path</code> path that points to file which is supposed to be open.</li>
+	<li><code>mode</code> specifies mode in which IO will be done within the file.</li>
+</ul>

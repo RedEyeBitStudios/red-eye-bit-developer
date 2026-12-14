@@ -1,0 +1,28 @@
+<h1>Platform support</h1>
+<h2>Processor</h2>
+<div>
+	CPUs have different architectures, thus requires recompile such applications for them separately.
+	Later in this documentation there will be called two categories:
+	<ul>
+		<li>x86_64</li>
+		<li>aarch64</li>
+	</ul>
+	Our SDK targets x86_64 with following instruction set extensions:
+	<ul>
+		<li>SSE 4.2</li>
+		<li>AVX</li>
+		<li>FMA3</li>
+		<li>F16C/CVT16</li>
+		<li>CLMUL</li>
+	</ul>
+	Always when our documents calls <i>x86_64</i>, it means x86_64 with mentioned instruction sets.<br /><br />
+	aarch64 is so different. There are so many standards that designate what instruction sets are supported.
+	There are plans to support ARMv8-A; Current state is simple - no official support at this moment.
+</div>
+<h2>Software support</h2>
+In current state only GNU/Linux is supported with:
+<ul>
+	<li>at least kernel 6.12 or newer</li>
+	<li>at least glibc 2.35 or newer</li>
+</ul>
+Android and Windows support is planned within future.

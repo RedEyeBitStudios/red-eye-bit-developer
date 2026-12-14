@@ -12,11 +12,13 @@
 		{
 			margin: 0;
 			width: 100%;
-			overflow-x: hidden;
-			overflow-y: hidden;
+			overflow: hidden;
 			scrollbar-width: thin;
-			height: max-content;
+			height: 100vh;
+			display: flex;
+			flex-direction: column;
 			color: #000000;
+			overflow-y: auto;
 
 			font-family: 'Inter Tight', sans-serif;
 			font-size: 12pt;
@@ -34,7 +36,7 @@
 			margin-bottom: 20px;
 			color: #a7a7a7;
 		}
-		#navigation_menu
+		.navigation_menu
 		{
 			width: fit-content;
 			height: 50px;
@@ -51,8 +53,8 @@
 			border-style: solid;
 			border-color: #c4000000;
 			border-width: 0 0 3px 0;
-			margin-left: 5px;
-			margin-right: 5px;
+			margin-left: 20px;
+			margin-right: 20px;
 		}
 		.navigation_menu-entry:hover
 		{
@@ -61,28 +63,31 @@
 		}
 		#content
 		{
-			height: calc(100vh - 210px);
 			text-align: left;
-			margin-left: auto;
-			margin-right: auto;
-			width: 100%;
-			max-width: 1000px;
-			margin-top: 30px;
-			overflow-y: scroll;
+			width: fit-content;
+			max-width: 800px;
+			overflow-x: hidden;
+			overflow-y: hidden;
 		}
-
 		h1
 		{
 			font-size: 19pt;
+			width: fit-content;
 			font-weight: 600;
 		}
 		h2
 		{
 			font-size: 15pt;
 			font-weight: 600;
+			width: fit-content;
+		}
+		strong
+		{
+			font-weight: 600;
 		}
 		h3
 		{
+			width: fit-content;
 			font-size: 12pt;
 			font-weight: 600;
 		}
@@ -92,18 +97,14 @@
 			font-size: 10pt;
 			font-weight: 400;
 			background-color: #f1f3f4;
-		}
-		ckw
-		{
-			font-size: 90%;
-			font-weight: 500;
-			font-family: 'IBM Plex Mono', monospace;
+			color: inherit;
 		}
 		pre
 		{
 			background-color: #f1f3f4;
 			padding: 15px;
 			border-radius: 12px;
+			width: fit-content;
 		}
 		a, a:visited
 		{
@@ -121,86 +122,226 @@
 		{
 			color: #c40000;
 		}
+		#footer
+		{
+			background-color: #1c1c1c;
+			text-align: center;
+			color: #a7a7a7;
+
+			font-size: 9pt;
+			font-weight: 500;
+			line-height: 25pt;
+		}
+		@keyframes navigation_link-animation {
+			from
+			{
+				color: inherit;
+				background-color: inherit;
+				font-weight: inherit;
+				font-size: 10pt;
+			}
+			to
+			{
+
+			}
+		}
+		.navigation_link, #navigation_link-title
+		{
+			color: inherit;
+			padding: 0 10px 0 10px;
+			width: 380px;
+			font-size: 12pt;
+			line-height: 22pt;
+			display: block;
+			border-color: #c4000000;
+			border-style: solid;
+			border-width: 0 0 0 4px;
+		}
+		#navigation_link-title
+		{
+			font-weight: 700;
+		}
+		.navigation_link:hover
+		{
+			border-color: #c40000ff;
+			font-weight: 600;
+			font-size: 14pt;
+		}
+		.code-since
+		{
+			font-size: 9pt;
+			font-weight: 600;
+			color: #a7a7a7;
+		}
 	</style>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" href="https://storage.googleapis.com/red_eye_bit_studios-public/www/redona-engine-icon.svg" type="image/x-icon">
+	<link rel="shortcut icon" href="https://storage.googleapis.com/red_eye_bit_studios-public/www/redeyebit-icon.svg" type="image/x-icon">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="preconnect" href="subpages/content_dictionary.html" crossorigin>
 	<link rel="preconnect" href="https://storage.googleapis.com/red_eye_bit_studios-public/www/Tsing.ttf" crossorigin>
 	<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
-	<script src="view.js"></script>
-	<title>Redona SDK documentation</title>
+
+	<script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/prettify.js"></script>
+	<title>Red Eye Bit Developer</title>
+	<style>
+		.com
+		{
+			color: #a1a1a1;
+			color: inherit;
+		}
+		.typ, .pln
+		{
+			color: #0e9d99;
+			color: black;
+			color: inherit;
+		}
+		.pun
+		{
+			color: #525252;
+			color: inherit;
+		}
+		.kwd
+		{
+			color: inherit;
+			font-weight: 700;
+		}
+		#navigation_bar
+		{
+			overflow-x: hidden;
+			overflow-y: auto;
+			margin: 0 10px 0 10px;
+			display: none;
+		}
+		.separator
+		{
+			width: 30%;
+			height: 5px;
+			max-width: 60px;
+			background-color: #c40000;
+			margin: 5px 0 20px 0;
+		}
+
+		.method-link
+		{
+			font-size: 11pt;
+			display: block;
+
+			color: inherit;
+			background-color: inherit;
+			border-style: solid;
+			border-color: #a7a7a7;
+			border-width: 0 0 0 5px;
+			margin: 5px 0 5px 0;
+
+			padding: 5px 15px 5px 15px;
+		}
+		.method-link:hover
+		{
+			color: #c40000;
+			border-color: #c40000ff;
+			font-weight: 600;
+		}
+	</style>
 </head>
 <body>
 <div id="bar">
 	<a href="index.html">
-		<div style="width: 100%; text-align: center; cursor: pointer;">
-			<div style="width: 500px; font-family: Tsing; color: #c40000; font-weight: 800; font-size: 50pt; margin: auto; padding: 18px 0 0 0;">
-				REDONA SDK
-			</div>
-			<div style="width: 500px; font-family: 'Tsing'; color: #1c1c1c; font-weight: 800; font-size: 28pt; margin: auto;">
-				DOCUMENTATION
-			</div>
+		<div style="width: 100%; text-align: center; cursor: pointer; font-family: Tsing; padding: 18px 0 0 0; margin: auto; font-size: 50pt; font-weight: 800;">
+			<div style="color: #c40000; font-size: 65pt;">RED EYE BIT</div>
+			<div style="color: #1c1c1c; font-size: 35pt;">DEVELOPER</div>
 		</div>
 	</a>
-	<div id="navigation_menu">
-		<a href="index.html?sub=utilities">
-			<div class="navigation_menu-entry">Utilities</div>
+	<div class="navigation_menu">
+		<a href="index.html" class="navigation_menu-entry">
+			Home
 		</a>
-		<!--
-		<a href="index.html?sub=r3d_api">
-			<div class="navigation_menu-entry">Redona3D API</div>
+		<a href="index.html?subsite=doc_view&target=subsites/code_style_rules" class="navigation_menu-entry" style="display: none;">
+			Code rules
 		</a>
-		-->
+		<a href="index.html" class="navigation_menu-entry" style="display: none;">
+			About
+		</a>
 	</div>
 </div>
-<div id="content">
-
+<div style="flex: 1; display: flex; height: fit-content; width: fit-content; margin: auto;">
+	<div id="navigation_bar">
+		<div id="navigation_link-title"></div>
+		<div style="margin-left: 10px; background-color: #c40000; height: 2px; width: 30px;"></div>
+	</div>
+	<div id="content"></div>
+</div>
+<div id="footer">
+	&copy; 2026-2027 Red Eye Bit Studios
 </div>
 <script>
-	function loadView(view_name)
-	{
-		$("#content").load(view_name + ".html");
-	}
-	function showSubpage()
-	{
-		var urlParams = new URL($(location).attr('href')).searchParams;
+	let glob_section = null;
 
-		if (urlParams.has("sub"))
+	function generateSectionURL(entry_url)
+	{
+		if (glob_section == null)
 		{
-			loadView("subpages/" + urlParams.get("sub"));
+			throw new Error("section variable can not be null.");
 		}
-		else if (urlParams.has("view"))
+		const url_root = "index.html?section=" + glob_section;
+		const url_entry = "&entry=doc_view/" + entry_url;
+		return url_root + url_entry;
+	}
+</script>
+<script type="module" async>
+	const url_params = new URL($(location).attr('href')).searchParams;
+
+	let path = "subsites/home";
+	$("#content").css("width", "fit-content");
+
+	if (url_params.has("section"))
+	{
+		glob_section = url_params.get("section");
+		generateSectionURL()
+		const xml_path = "doc_view/" + url_params.get("section") + ".xml";
+		const xml_doc = await $.get(xml_path);
+		const root = xml_doc.firstElementChild;
+		if (!root.hasAttribute("title"))
 		{
-			loadViewContent(urlParams.get("view"));
-			//loadView("subpages/specs/stable/" + );
+			throw new Error("Bad format XML.");
+		}
+		$("#navigation_link-title").text(root.getAttribute("title"));
+
+		const nav_bar = $("#navigation_bar");
+
+		let element = root.firstElementChild;
+		const default_section =  "doc_view/" + element.getAttribute("url");
+
+		glob_section = url_params.get("section")
+
+		while (element != null)
+		{
+			const link = $("<a>");
+			if (!element.hasAttribute("url"))
+			{
+				throw new Error("Bad format XML.");
+			}
+			link.attr("href", generateSectionURL(element.getAttribute("url")))
+			link.attr("class", "navigation_link");
+			link.text(element.textContent);
+			nav_bar.append(link);
+			element = element.nextElementSibling;
+		}
+		nav_bar.css("display", "block");
+
+		if (url_params.has("entry"))
+		{
+			path = url_params.get("entry");
 		}
 		else
 		{
-			loadView("subpages/home");
+			path = default_section;
 		}
-	}
 
-	showSubpage();
+		$("#content").css("width", "800px");
+	}
+	$("#content").load(path + ".html");
 </script>
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
-<style>
-	.typ, .pln
-	{
-		color: #0e9d99;
-		color: black;
-	}
-	.pun
-	{
-		color: #525252;
-	}
-	.kwd
-	{
-		/*font-weight: 600;*/
-		color: #1967d2;
-	}
-</style>

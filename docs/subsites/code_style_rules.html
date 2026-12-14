@@ -1,0 +1,107 @@
+<style>
+	.table-row
+	{
+		padding: 30px 0 30px 0;
+	}
+
+</style>
+<h1>Red Eye Bit code style rules</h1>
+<h2>&sect;1. Namespaces</h2>
+Those namespaces are reserved:
+<ul>
+	<li>rph - used by RPH SDK</li>
+	<li>rdn - used by Redona Engine</li>
+</ul>
+<h2>&sect;2. Name prefixes</h2>
+<table>
+	<tr>
+		<td class="table-row" style="width: 130px;"><code>I_</code></td>
+		<td>Interface class that provides some logic.
+			Guarantees:
+			<ul>
+				<li>all members of class are static, no object can't be created.</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<td class="table-row"><code>E_</code></td>
+		<td>
+			Simply enumeration, but can not only be standard C++ <code>enum</code> and <code>enum class</code>.
+			It can be also <code>struct</code> where every member is just <code>constexpr static</code>. Base type of every member can be anything, excepting integers.
+			Defined <code>struct</code> itself must be not destructible. Using it as object's type is not allowed.
+		</td>
+	</tr>
+	<tr>
+		<td class="table-row"><code>C_</code></td>
+		<td>
+			Simply C++20 <code>concept</code>.
+		</td>
+	</tr>
+	<tr>
+		<td class="table-row"><code>IF_</code></td>
+		<td>
+			<code>struct</code> that contains data only.
+			Guarantees:
+			<ul>
+				<li>Designation initializer</li>
+				<li>Type triviality as defined as in C++'s standard.</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<td class="table-row"><code>O_</code></td>
+		<td>
+			Simply <code>class</code> that is supposed to be inherited from.
+	</tr>
+</table>
+<h2>&sect;3. Name casing</h2>
+<h3>snake_case</h3>
+<ul>
+	<li>every not compile-time variable (function arguments are also variables, even with <code>const</code> qualifier)</li>
+</ul>
+<h3>PascalCase</h3>
+<ul>
+	<li>every <code>struct</code></li>
+	<li>every <code>class</code></li>
+	<li>every <code>enum</code></li>
+	<li>every <code>enum class</code></li>
+	<li>every <code>concept</code></li>
+	<li>every type alias</li>
+	<li>every function signature alias</li>
+</ul>
+<h3>UPPER_CASE</h3>
+<ul>
+	<li>compile-time variables & constants (those with <code>constexpr</code> specifier too)</li>
+	<li>every enumeration's values</li>
+	<li>preprocessor macros</li>
+</ul>
+<h3>camelCase</h3>
+<ul>
+	<li>function</li>
+	<li><code>class</code> function member (destructors and constructors are exception)</li>
+</ul>
+<h2>&sect;4. Miscellaneous</h2>
+<h3>Class definition</h3>
+<ul>
+	<li>Whenever functional member is inherited virtually, omit <code>virtual</code> keyword - <code>override</code> is enough.</li>
+	<li>Whenever class is supposed to be move-constrictuble and/or move-assignable, mark it as <code>noexcept</code>.</li>
+</ul>
+<h3>Function declaration</h3>
+<ul>
+	<li>Do not use <code>const</code> keyword for arguments in function declaration unless it is passed by const-ref.</li>
+	<li>Whenever function may return anything, mark function with <code>[[nodiscard]]</code> specifier.</li>
+	<li>Whenever function do not want throw an error, but also don't want to fail silently, return <code>std::expected</code>, even when function does not return any data.</li>
+	<li>Whenever function is supposed to be used with more arguments than 3 - pack them into <code>std::tuple</code> or <code>struct</code> that is allowed to be initialized with designated initializer.</li>
+	<li>Whenever function or template is supposed to get more than 2 arguments, write it along column (multiple rows) instead of infinite row. Same applies to initializer lists and designated initialization. Example:
+		<pre><code class="prettyprint lang-c++">// DO NOT THIS
+using ExampleVariant = std::variant&lt;float, uint, int, char&gt;;
+// DO THIS
+using ExampleVariant = std::variant
+&lt;
+	float,
+	uint,
+	int,
+	char
+&gt;;</code></pre>
+	</li>
+</ul>
