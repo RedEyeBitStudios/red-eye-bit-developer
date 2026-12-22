@@ -5,4 +5,5 @@
     <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ErrorStack_Read">rph::FileDescriptor::ErrorStack_Read</entry>
     <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ErrorStack_Write">rph::FileDescriptor::ErrorStack_Write</entry>
     <entry url="rph-sdk/cpp_reference/rph::FileDescriptor::ModeIO">rph::FileDescriptor::ModeIO</entry>
+    <entry url="rph-sdk/cpp_reference/rph::FixedString">rph::FixedString&lt;&gt;</entry>
 </root>

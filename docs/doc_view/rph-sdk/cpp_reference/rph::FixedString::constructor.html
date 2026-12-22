@@ -1,0 +1,15 @@
+<h1>rph::FixedString::constructor()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>constexpr FixedString(const char (&str)[N]) noexcept</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>
+		Constructs a <code>FixedString&lt;N&gt;</code> from a <code>const char[N]</code> array (such as a string literal) by copying all <code>N</code> elements from <code>str</code> into <code>data</code> via <code>std::copy_n(str, N, data)</code>. Evaluated at compile time when used in a constant expression and guaranteed not to throw. Because this constructor is user-declared, no default constructor is implicitly generated; copy and move constructors remain implicitly defaulted.
+	</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>str</code> reference to a constant character array of size <code>N</code> (typically a string literal, including its trailing <code>'\0'</code>).</li>
+</ul>
