@@ -1,0 +1,15 @@
+<h1>rph::FixedString::operator()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>constexpr explicit operator std::string_view() const noexcept</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>
+		Explicitly converts the <code>FixedString&lt;N&gt;</code> instance into a <code>std::string_view</code> over <code>data</code> of length <code>N - 1</code> (excluding the trailing null terminator). Assumes <code>N >= 1</code>.
+	</li>
+</ol>
+<h2>Return value</h2>
+<ol>
+	<li>A <code>std::string_view</code> initialized as <code>{ data, N - 1 }</code>, viewing the <code>N - 1</code> characters stored in <code>data</code> prior to the trailing null terminator.</li>
+</ol>

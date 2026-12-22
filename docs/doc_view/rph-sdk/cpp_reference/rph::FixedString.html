@@ -1,19 +1,10 @@
-<h1>rph::FileDescriptor::write()</h1>
-<h2>Overrides</h2>
-<ol>
-	<li><code>std::expected&lt;lt;void, ErrorStack_Write&gt; write(std::span&lt;uint8&gt; buffer) const;</code></li>
-</ol>
+<h1>rph::FixedString&lt;&gt;</h1>
 <h2>Description</h2>
-<ol>
-	<li>Writes data specified in <code>buffer</code> to file.
-</ol>
-<h2>Parameters</h2>
-<ul>
-	<li><code>buffer</code> is just view to data that is supposed to be written into opened file.</li>
-</ul>
-<h2>Return value</h2>
-<ol>
-	<li>
-		On fail returns <code>ErrorStack_Write</code>.
-	</li>
-</ol>
+<code>rph::FixedString&lt;N&gt;</code> is a <code>constexpr</code> fixed-capacity string wrapper parameterized by size <code>N</code>.
+Furthermore, it is a structural type that can be used as a non-type template parameter (NTTP) — for example, to pass string literals as template arguments.
+It assumes str includes a trailing null terminator (as with string literals), so N represents the total array size including <code>'\0'</code>, and the string content length is N - 1.
+<h2>Members</h2>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::data" class="method-link">data</a>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::constructor" class="method-link">constructor()</a>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::operator_convert" class="method-link">operator()</a>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::operator_eq" class="method-link">operator==()</a>
