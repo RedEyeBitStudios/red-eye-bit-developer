@@ -1,0 +1,19 @@
+<h1>rph::LanguageLocale::constructor()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>constexpr LanguageLocale() = default;</code></li>
+	<li><code>constexpr explicit LanguageLocale(const Data& locale_str);</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>Initializes the object with the default locale ({'e', 'n'}).</li>
+	<li>Initializes the object with locale_str.</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>locale_str</code> language locale code characters used to initialize the object.</li>
+</ul>
+<h2>Debug validation</h2>
+<ol>
+	<li>Asserting that locale_str is not empty and contains no uppercase ASCII characters ('A'–'Z').</li>
+</ol>
