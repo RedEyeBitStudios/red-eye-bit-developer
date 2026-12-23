@@ -1,0 +1,21 @@
+<h1>rph::FixedString::operator==()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>constexpr bool operator==(const FixedString&) const = default;</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>
+		Default equality comparison operator for <code>FixedString&lt;N&gt;</code>. Performs member-wise comparison of the underlying <code>data</code> arrays between <code>*this</code> and the right-hand side <code>FixedString&lt;N&gt;</code> instance of the same size N.
+	</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li>
+		<code>const FixedString&</code> the right-hand side <code>FixedString&lt;N&gt;</code> instance to compare with <code>*this</code>.
+	</li>
+</ul>
+<h2>Return value</h2>
+<ol>
+	<li>Returns <code>true</code> if every element of <code>data</code> is equal between both <code>FixedString&lt;N&gt;</code> objects; <code>false</code> otherwise.</li>
+</ol>

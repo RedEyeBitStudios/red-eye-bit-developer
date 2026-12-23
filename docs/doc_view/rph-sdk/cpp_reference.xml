@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <root title="RPH SDK - C++ reference">
     <entry url="rph-sdk/cpp_reference/rph::E_LanguageLocales">rph::E_LanguageLocales</entry>
+    <entry url="rph-sdk/cpp_reference/rph::env">rph::env()</entry>
+    <entry url="rph-sdk/cpp_reference/rph::FixedString">rph::FixedString&lt;&gt;</entry>    
     <entry url="rph-sdk/cpp_reference/rph::LanguageLocale">rph::LanguageLocale</entry>
     <entry url="rph-sdk/cpp_reference/rph::LanguageLocale::Data">rph::LanguageLocale::Data</entry>
 </root>

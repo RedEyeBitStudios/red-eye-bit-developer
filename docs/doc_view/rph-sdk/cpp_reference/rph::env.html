@@ -1,0 +1,17 @@
+<h1>rph::env()</h1>
+<h2>Overrides</h2>
+<ol>
+	<li><code>std::optional&lt;std::string&gt; env(const char* name);</code></li>
+</ol>
+<h2>Description</h2>
+<ol>
+	<li>Retrieves the value of the environment variable identified by <code>name</code> using <code>std::getenv</code>. <code>name</code> must not be <code>nullptr</code> (checked via <code>assert(name != nullptr)</code>).</li>
+</ol>
+<h2>Parameters</h2>
+<ul>
+	<li><code>name</code> null-terminated character string specifying the name of the environment variable to retrieve. Must not be <code>nullptr</code>.</li>
+</ul>
+<h2>Return value</h2>
+<ol>
+	<li><code>std::optional&lt;std::string&gt;</code> containing a copy of the environment variable's value if it is defined, or <code>std::nullopt</code> if <code>std::getenv(name)</code> returns <code>nullptr</code>.</li>
+</ol>

@@ -1,0 +1,10 @@
+<h1>rph::FixedString&lt;&gt;</h1>
+<h2>Description</h2>
+<code>rph::FixedString&lt;N&gt;</code> is a <code>constexpr</code> fixed-capacity string wrapper parameterized by size <code>N</code>.
+Furthermore, it is a structural type that can be used as a non-type template parameter (NTTP) — for example, to pass string literals as template arguments.
+It assumes str includes a trailing null terminator (as with string literals), so N represents the total array size including <code>'\0'</code>, and the string content length is N - 1.
+<h2>Members</h2>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::data" class="method-link">data</a>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::constructor" class="method-link">constructor()</a>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::operator_convert" class="method-link">operator()</a>
+<a href="index.html?section=rph-sdk/cpp_reference&entry=doc_view/rph-sdk/cpp_reference/rph::FixedString::operator_eq" class="method-link">operator==()</a>
